@@ -159,6 +159,7 @@ function MapController({ buses, userPos }) {
     buses.forEach(b => pts.push([b.lat, b.lng]));
     if (pts.length === 1) { map.setView(pts[0], 15); fitted.current = true; }
     else if (pts.length > 1) { map.fitBounds(L.latLngBounds(pts), { padding: [50, 50] }); fitted.current = true; }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buses, userPos]);
   return null;
 }
