@@ -364,6 +364,11 @@ export default function VoiceChatScreen({ setActiveTab }) {
     return () => unsub();
   }, []);
 
+  // Ping backend on mount to wake it up (Render free tier sleeps after inactivity)
+  useEffect(() => {
+    fetch(`${BACKEND_URL}/health`).catch(() => {});
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Pre-fetch greeting audio on mount so it's ready to play instantly on Call click
   useEffect(() => {
     fetch(TTS_URL, {
@@ -637,8 +642,10 @@ export default function VoiceChatScreen({ setActiveTab }) {
       return data.choices?.[0]?.message?.content || fallbackMsg;
     } catch {
       return callLangRef.current === "en-IN"
-        ? "Network issue, please try again."
-        : "Network issue hai, phir se boliye.";
+        ? "Server is starting up, please try again in a moment."
+        : callLangRef.current === "mr-IN"
+        ? "सर्व्हर सुरू होत आहे, थोडं थांबा."
+        : "सर्वर शुरू हो रहा है, थोड़ा रुकिए।";
     }
   };
 
@@ -679,6 +686,10 @@ export default function VoiceChatScreen({ setActiveTab }) {
         rec.stop();
         recognitionRef.current = null;
         if (!callActiveRef.current) return;
+
+        // Only process if we have a meaningful phrase (not just 1-2 chars)
+        if (text.trim().length < 2) { startCallListening(); return; }
+
         const lang = detectLang(text);
         callLangRef.current = lang;
         detectedLangRef.current = lang;
@@ -693,7 +704,7 @@ export default function VoiceChatScreen({ setActiveTab }) {
         callStatusRef.current = "speaking";
         setCallStatus("speaking");
         speakResponse(reply, lang, () => { if (callActiveRef.current) startCallListening(); });
-      }, 500);
+      }, 1200);
     };
 
     const cleanup = () => {
