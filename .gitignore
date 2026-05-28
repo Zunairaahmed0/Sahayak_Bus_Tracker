@@ -17,6 +17,7 @@ backend/node_modules
 
 # Environment files — never commit real secrets
 .env
+vercel-env-import.txt
 .env.local
 .env.development.local
 .env.test.local
