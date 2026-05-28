@@ -19,6 +19,7 @@ const youDot = L.divIcon({
 
 function Recenter({ pos }) {
   const map = useMap();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { if (pos) map.setView([pos.lat, pos.lng], 14); }, [pos]);
   return null;
 }

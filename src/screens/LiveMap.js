@@ -119,6 +119,7 @@ function BusStopsLayer({ nearestStop }) {
     );
   };
   const map = useMapEvents({ moveend: () => update(map), zoomend: () => update(map) });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { update(map); }, []);
 
   return (
@@ -150,6 +151,7 @@ function BusStopsLayer({ nearestStop }) {
 function MapController({ buses, userPos }) {
   const map = useMap();
   const fitted = useRef(false);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (fitted.current) return;
     const pts = [];

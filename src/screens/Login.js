@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import {
   RecaptchaVerifier,
   signInWithPhoneNumber,
-  signOut,
 } from "firebase/auth";
 import { ref, set, get } from "firebase/database";
 import { auth, db } from "../firebase/config";
@@ -17,6 +16,7 @@ export default function LoginScreen({ onLogin }) {
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [confirmResult, setConfirmResult] = useState(null);
+  // eslint-disable-next-line no-unused-vars
   const recaptchaRef = useRef(null);
   const otpRefs = useRef([]);
   const timerRef = useRef(null);

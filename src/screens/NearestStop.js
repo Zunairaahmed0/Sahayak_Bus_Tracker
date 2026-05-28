@@ -6,7 +6,6 @@ export default function NearestStopScreen({ setActiveTab }) {
   const [stops, setStops] = useState([]);
   const [userPos, setUserPos] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
-  const [selectedStop, setSelectedStop] = useState(null);
 
   const findNearest = () => {
     setStatus('loading');

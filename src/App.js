@@ -66,6 +66,7 @@ function CrowdBadge({ level }) {
   );
 }
 
+// eslint-disable-next-line no-unused-vars
 function StatusBadge({ status }) {
   const map = {
     confirmed: ["var(--primary)", "var(--primary-bg)", "✓ Confirmed"],
@@ -848,7 +849,7 @@ function HomeScreen({ setScreen, setActiveTab, user, onSearch, onLogout, onUpdat
                     <button 
                       onClick={() => { setShowProfileModal(true); setMenuOpen(false); }}
                       style={{
-                        background: "none", border: "none", cursor: "pointer",
+                        border: "none", cursor: "pointer",
                         fontSize: 11, color: "var(--primary)", fontWeight: 700,
                         padding: "2px 6px", borderRadius: 4, background: "var(--primary-bg)"
                       }}
