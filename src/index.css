@@ -45,6 +45,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
 }
 
@@ -287,12 +288,15 @@ body {
 }
 
 @media (max-width: 430px) {
-  body { background: var(--bg); align-items: flex-start; }
+  body { background: var(--bg); align-items: flex-start; min-height: 100dvh; }
   #root {
     width: 100vw;
-    height: 100vh;
+    height: 100vh;        /* fallback for older browsers */
+    height: 100dvh;       /* dynamic — excludes browser chrome on Android/iOS */
     border-radius: 0;
     box-shadow: none;
+    /* Safe area for iPhone notch / Android nav bar */
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .bottom-nav { width: 100vw; border-radius: 0; }
 }
