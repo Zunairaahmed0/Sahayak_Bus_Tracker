@@ -1,0 +1,359 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  --primary: #2E7D32;
+  --primary-light: #4CAF50;
+  --primary-dark: #1B5E20;
+  --primary-bg: #E8F5E9;
+  --accent: #FF8F00;
+  --accent-bg: #FFF8E1;
+  --blue: #1565C0;
+  --blue-bg: #E3F2FD;
+  --red: #C62828;
+  --red-bg: #FFEBEE;
+  --purple-bg: #F3E5F5;
+  --white: #FFFFFF;
+  --bg: #F5F7F5;
+  --card: #FFFFFF;
+  --text: #1A1A1A;
+  --text-2: #555555;
+  --text-3: #888888;
+  --border: #E0E0E0;
+  --divider: #F0F0F0;
+  --crowd-low: #43A047;
+  --crowd-med: #FB8C00;
+  --crowd-high: #E53935;
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.10);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.13);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Mobile phone shell */
+#root {
+  width: 390px;
+  height: 844px;
+  background: var(--bg);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+}
+
+/* Scrollable screen */
+.screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.screen::-webkit-scrollbar { display: none; }
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  letter-spacing: 0.3px;
+  transition: opacity 0.15s;
+}
+.btn-primary:active { opacity: 0.85; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-full);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+/* Bottom nav */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 390px;
+  background: white;
+  display: flex;
+  border-top: 1px solid var(--border);
+  padding: 8px 0 16px;
+  z-index: 100;
+  border-radius: 0 0 40px 40px;
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  transition: all 0.15s;
+}
+
+.nav-icon { font-size: 22px; opacity: 0.45; }
+.nav-label { font-size: 10px; color: var(--text-3); font-weight: 500; }
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-item.active .nav-label { color: var(--primary); font-weight: 700; }
+
+/* Green header */
+.green-header {
+  background: var(--primary);
+  padding: 48px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Crowd badges */
+.crowd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+.crowd-low { background: #E8F5E9; color: var(--crowd-low); }
+.crowd-medium { background: #FFF3E0; color: var(--crowd-med); }
+.crowd-high { background: #FFEBEE; color: var(--crowd-high); }
+
+.crowd-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+/* Status badges */
+.status-confirmed { background: var(--primary-bg); color: var(--primary); padding: 3px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+.status-completed { background: #F5F5F5; color: #555; padding: 3px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; }
+
+/* Animations */
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.live-dot { animation: pulse 1.5s infinite; }
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.slide-up { animation: slideUp 0.3s ease; }
+
+@keyframes slideRight {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.slide-right { animation: slideRight 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fadeIn 0.2s linear; }
+
+/* Divider */
+.divider { height: 1px; background: var(--divider); margin: 12px 0; }
+
+/* Input */
+.input-field {
+  background: var(--bg);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 12px 16px;
+  font-size: 15px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+}
+
+/* Toggle */
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.toggle {
+  width: 44px; height: 24px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+.toggle-thumb {
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 20px; height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.toggle.on .toggle-thumb { transform: translateX(20px); }
+
+/* Section header */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Map simulation */
+.map-bg {
+  background: #DDE8EE;
+  position: relative;
+  overflow: hidden;
+}
+.map-grid-h, .map-grid-v {
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+}
+.map-grid-h { left:0; right:0; height:1px; }
+.map-grid-v { top:0; bottom:0; width:1px; }
+
+.bus-marker {
+  position: absolute;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.bus-marker:active { transform: scale(0.95); }
+
+.you-marker {
+  position: absolute;
+  font-size: 24px;
+  transform: translate(-50%, -100%);
+}
+
+@media (max-width: 430px) {
+  body { background: var(--bg); align-items: flex-start; }
+  #root {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .bottom-nav { width: 100vw; border-radius: 0; }
+}
+
+/* Toast notification */
+@keyframes toastIn {
+  from { transform: translateX(-50%) translateY(20px); opacity: 0; }
+  to   { transform: translateX(-50%) translateY(0);    opacity: 1; }
+}
+.toast {
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  z-index: 9999;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  animation: toastIn 0.3s ease;
+  pointer-events: none;
+}
+.toast-success { background: #2E7D32; }
+.toast-error   { background: #C62828; }
+.toast-info    { background: #1A1A1A; }
+
+/* Nav active pill */
+.nav-pill {
+  border-radius: 10px;
+  padding: 3px 12px;
+  transition: background 0.2s;
+}
+.nav-pill.active { background: #E8F5E9; }
+
+/* Leaflet map fixes */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15) !important;
+  border: none !important;
+}
+.leaflet-popup-tip-container {
+  display: block;
+}
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+}
+.leaflet-control-zoom a {
+  border-radius: 8px !important;
+}
+@media (max-width: 430px) {
+  .bottom-nav { width: 100vw !important; }
+}

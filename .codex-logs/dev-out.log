@@ -1,0 +1,46 @@
+
+> sahayak-web@0.1.0 dev
+> concurrently "npm start" "cd backend && npm run dev" --names "frontend,backend" --prefix-colors "cyan,yellow"
+
+[frontend] 
+[frontend] > sahayak-web@0.1.0 start
+[frontend] > react-scripts start
+[frontend] 
+[backend] 
+[backend] > sahayak-backend@1.0.0 dev
+[backend] > nodemon server.js
+[backend] 
+[backend] [33m[nodemon] 3.1.14[39m
+[backend] [33m[nodemon] to restart at any time, enter `rs`[39m
+[backend] [33m[nodemon] watching path(s): *.*[39m
+[backend] [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[backend] [32m[nodemon] starting `node server.js`[39m
+[backend] node:events:497
+[backend]       throw er; // Unhandled 'error' event
+[backend]       ^
+[backend] 
+[backend] Error: listen EADDRINUSE: address already in use :::3001
+[backend]     at Server.setupListenHandle [as _listen2] (node:net:1940:16)
+[backend]     at listenInCluster (node:net:1997:12)
+[backend]     at Server.listen (node:net:2102:7)
+[backend]     at Function.listen (D:\Claude\sahayak-web\backend\node_modules\express\lib\application.js:635:24)
+[backend]     at Object.<anonymous> (D:\Claude\sahayak-web\backend\server.js:70:5)
+[backend]     at Module._compile (node:internal/modules/cjs/loader:1706:14)
+[backend]     at Object..js (node:internal/modules/cjs/loader:1839:10)
+[backend]     at Module.load (node:internal/modules/cjs/loader:1441:32)
+[backend]     at Function._load (node:internal/modules/cjs/loader:1263:12)
+[backend]     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+[backend] Emitted 'error' event on Server instance at:
+[backend]     at emitErrorNT (node:net:1976:8)
+[backend]     at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+[backend]   code: 'EADDRINUSE',
+[backend]   errno: -4091,
+[backend]   syscall: 'listen',
+[backend]   address: '::',
+[backend]   port: 3001
+[backend] }
+[backend] 
+[backend] Node.js v22.19.0
+[backend] [31m[nodemon] app crashed - waiting for file changes before starting...[39m
+[frontend] Something is already running on port 3000.
+[frontend] npm start exited with code 0
