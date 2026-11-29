@@ -1,8 +1,33 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import App from "./App";
 
-test('renders learn react link', () => {
+// Mock map components
+jest.mock("./screens/LiveMap", () => () => <div>Mock Live Map</div>);
+
+jest.mock("./components/HomeMiniMap", () => () => (
+  <div>Mock Home Mini Map</div>
+));
+
+// Mock Login component
+jest.mock("./screens/Login", () => () => <div>Sahayak Login Screen</div>);
+
+// Mock Firebase
+jest.mock("firebase/auth", () => ({
+  onAuthStateChanged: (auth, callback) => {
+    callback(null);
+    return jest.fn();
+  },
+}));
+
+jest.mock("./firebase/config", () => ({
+  auth: {},
+  db: {},
+}));
+
+// Test 1: Application renders login screen
+test("renders Sahayak login screen", () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByText("Sahayak Login Screen")).toBeInTheDocument();
 });
